@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Church Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #fcfcf5;
+            --form-bg: #ffffff;
+            --sage-green: #5c8d89;
+            --tan-accent: #d4a77e;
+            --text-color: #333;
+            --light-border: #e0e0e0;
+            --shadow-color: rgba(92, 141, 137, 0.15);
+            --header-font: 'Merriweather', serif;
+            --body-font: 'Roboto', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* ⭐ UPDATED BODY (PINAG-ISA + NILINIS) */
+        body {
+            font-family: var(--body-font);
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+                        url(unida-church.jpg) no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .signup-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        .form-card {
+            background-color: var(--form-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 4px solid var(--tan-accent);
+            box-shadow: 0 10px 30px var(--shadow-color);
+            position: relative;
+            z-index: 10;
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .form-title {
+            text-align: center;
+            color: var(--sage-green);
+            font-family: var(--header-font);
+            font-size: 2.5em;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+            animation: titleFade 1s ease;
+        }
+
+        @keyframes titleFade {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: 5px;
+            font-size: 0.95em;
+            transition: color .3s;
+        }
+
+        label:hover {
+            color: var(--sage-green);
+        }
+
+        input[type="text"], 
+        input[type="number"], 
+        input[type="date"], 
+        input[type="tel"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-border);
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s, transform .2s;
+            background: linear-gradient(180deg, #ffffff, #fafafa);
+        }
+
+        input:focus {
+            border-color: var(--sage-green);
+            box-shadow: 0 0 10px rgba(92, 141, 137, 0.25);
+            transform: scale(1.02);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--sage-green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 500;
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(92, 141, 137, 0.4);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .submit-button:hover {
+            background-color: #4b7370;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(92, 141, 137, 0.5);
+        }
+
+        .deco-element {
+            position: absolute;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0.5;
+            animation: decoMove 6s ease-in-out infinite;
+        }
+
+        @keyframes decoMove {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        .deco-top-left {
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 100% 100%, transparent 40%, var(--tan-accent) 40%);
+        }
+
+        .deco-bottom-right {
+            bottom: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 0% 0%, transparent 40%, var(--sage-green) 40%);
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="signup-container">
+        <div class="deco-element deco-top-left"></div>
+        <div class="deco-element deco-bottom-right"></div>
+        
+        <div class="form-card">
+            <h1 class="form-title">Church Sign Up</h1>
+
+            <form>
+                <div class="form-group">
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" placeholder="Last Name, First Name, Middle Initial">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address">
+                </div>
+
+                <div class="input-row">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age">
+                    </div>
+                    <div class="form-group">
+                        <label for="birthday">Birthday</label>
+                        <input type="date" id="birthday">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="invited-by">Invited by</label>
+                    <input type="text" id="invited-by">
+                </div>
+
+                <div class="form-group">
+                    <label for="previous-church">Previous Church</label>
+                    <input type="text" id="previous-church">
+                </div>
+
+                <div class="input-row">
+                    <div class="form-group">
+                        <label for="contact-number">Contact Number</label>
+                        <input type="tel" id="contact-number">
+                    </div>
+                    <div class="form-group">
+                        <label for="date-signed">Date</label>
+                        <input type="date" id="date-signed" value="2025-11-16">
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-check-circle"></i> Register
+                </button>
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>
